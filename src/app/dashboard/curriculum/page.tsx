@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from 'react';
@@ -13,7 +12,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Card, CardContent } from '@/components/ui/card';
 import { Search, Filter, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -114,6 +113,3 @@ export default function CurriculumPage() {
     </div>
   );
 }
-
-import { Card } from '@/components/ui/card';
-import { CardContent as CardContentOrig } from '@/components/ui/card';
