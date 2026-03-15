@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from 'react';
@@ -7,11 +6,20 @@ import { useAcademicStore } from '@/hooks/use-academic-store';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import { GraduationCap, User, Fingerprint } from 'lucide-react';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { GraduationCap, User, Fingerprint, Briefcase } from 'lucide-react';
+import { CAREERS } from '@/data/curriculum';
 
 export default function LoginPage() {
   const [name, setName] = useState('');
   const [regNum, setRegNum] = useState('');
+  const [careerId, setCareerId] = useState('');
   const { student, login, isLoaded } = useAcademicStore();
   const router = useRouter();
 
@@ -23,8 +31,8 @@ export default function LoginPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name && regNum) {
-      login(name, regNum);
+    if (name && regNum && careerId) {
+      login(name, regNum, careerId);
       router.push('/dashboard');
     }
   };
@@ -42,7 +50,7 @@ export default function LoginPage() {
             SyllabusFlow
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Ingeniería en Sistemas - Seguimiento Académico
+            Gestión de Seguimiento Académico
           </p>
         </div>
 
@@ -78,9 +86,26 @@ export default function LoginPage() {
                   />
                 </div>
               </div>
+              <div className="space-y-2">
+                <Select value={careerId} onValueChange={setCareerId} required>
+                  <SelectTrigger className="w-full">
+                    <div className="flex items-center gap-2">
+                      <Briefcase className="h-4 w-4 text-muted-foreground" />
+                      <SelectValue placeholder="Selecciona tu Carrera" />
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CAREERS.map(career => (
+                      <SelectItem key={career.id} value={career.id}>
+                        {career.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full font-headline text-base" type="submit">
+              <Button className="w-full font-headline text-base" type="submit" disabled={!name || !regNum || !careerId}>
                 Iniciar Sesión
               </Button>
             </CardFooter>

@@ -1,4 +1,3 @@
-
 export type SubjectStatus = 'none' | 'registered' | 'approved' | 'failed';
 
 export interface Subject {
@@ -10,9 +9,16 @@ export interface Subject {
   prerequisites: string[]; // Array of subject codes
 }
 
+export interface Career {
+  id: string;
+  name: string;
+  syllabus: Subject[];
+}
+
 export interface Student {
   name: string;
   registrationNumber: string;
+  careerId: string;
 }
 
 export interface AcademicRecord {

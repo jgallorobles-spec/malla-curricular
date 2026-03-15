@@ -1,10 +1,8 @@
-
 "use client"
 
 import { useAcademicStore } from '@/hooks/use-academic-store';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { SYLLABUS } from '@/data/curriculum';
 import { 
   CheckCircle2, 
   BookMarked, 
@@ -16,23 +14,16 @@ import {
 } from 'lucide-react';
 
 export default function DashboardPage() {
-  const { student, getStats } = useAcademicStore();
+  const { student, getStats, getSyllabus, getCareerName } = useAcademicStore();
   const stats = getStats();
-
-  const semesterData = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(sem => {
-    const subjects = SYLLABUS.filter(s => s.semester === sem);
-    return {
-      semester: sem,
-      count: subjects.length
-    };
-  });
+  const syllabus = getSyllabus();
 
   return (
     <div className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="font-headline text-3xl font-bold tracking-tight">¡Hola, {student?.name}!</h1>
-          <p className="text-muted-foreground">Bienvenido a tu portal de seguimiento académico.</p>
+          <p className="text-muted-foreground">Portal de seguimiento para {getCareerName()}.</p>
         </div>
         <Card className="bg-primary text-primary-foreground min-w-[200px]">
           <CardContent className="p-4 flex items-center gap-4">
@@ -82,7 +73,7 @@ export default function DashboardPage() {
         <Card className="lg:col-span-2 shadow-sm">
           <CardHeader>
             <CardTitle className="font-headline">Progreso de la Carrera</CardTitle>
-            <CardDescription>Avance acumulado basado en materias aprobadas.</CardDescription>
+            <CardDescription>Avance acumulado basado en materias aprobadas de tu malla.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-end justify-between">
@@ -100,9 +91,9 @@ export default function DashboardPage() {
             <div className="pt-4 border-t grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <TrendingUp className="h-4 w-4" /> Promedio Estimado
+                  <TrendingUp className="h-4 w-4" /> Carrera
                 </div>
-                <p className="text-lg font-bold">N/A</p>
+                <p className="text-lg font-bold truncate">{getCareerName()}</p>
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -117,11 +108,11 @@ export default function DashboardPage() {
         <Card className="shadow-sm">
           <CardHeader>
             <CardTitle className="font-headline">Materias Recientes</CardTitle>
-            <CardDescription>Últimos cambios de estado.</CardDescription>
+            <CardDescription>Vista previa de tu malla actual.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {SYLLABUS.slice(0, 5).map(s => (
+              {syllabus.slice(0, 5).map(s => (
                 <div key={s.id} className="flex items-center justify-between text-sm">
                   <span className="font-medium truncate mr-2">{s.name}</span>
                   <div className="h-2 w-2 rounded-full bg-slate-300" />

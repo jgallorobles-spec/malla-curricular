@@ -1,20 +1,16 @@
-
 "use client"
 
 import { useAcademicStore } from '@/hooks/use-academic-store';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { SYLLABUS } from '@/data/curriculum';
 import { GraduationCap, Milestone, Calendar, ArrowRight } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 
 export default function GradSimulatorPage() {
-  const { record, getStats } = useAcademicStore();
+  const { record, getStats, getSyllabus, getCareerName } = useAcademicStore();
   const stats = getStats();
+  const syllabus = getSyllabus();
 
-  const pendingSubjects = SYLLABUS.filter(s => record[s.code] !== 'approved');
-  const maxSemesterRemaining = pendingSubjects.length > 0 
-    ? Math.max(...pendingSubjects.map(s => s.semester)) 
-    : 0;
+  const pendingSubjects = syllabus.filter(s => record[s.code] !== 'approved');
   
   const estimatedSemesters = Math.ceil(pendingSubjects.length / 5); // Assuming 5 subjects per semester average
 
@@ -22,7 +18,7 @@ export default function GradSimulatorPage() {
     <div className="space-y-6">
       <header>
         <h1 className="font-headline text-3xl font-bold tracking-tight">Simulador de Graduación</h1>
-        <p className="text-muted-foreground">Descubre cuánto te falta para convertirte en Ingeniero.</p>
+        <p className="text-muted-foreground">Descubre cuánto te falta para convertirte en profesional.</p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -30,7 +26,7 @@ export default function GradSimulatorPage() {
           <CardHeader>
             <div className="flex items-center gap-3">
               <GraduationCap className="h-8 w-8" />
-              <CardTitle className="font-headline text-2xl">Meta Final: Ingeniero en Sistemas</CardTitle>
+              <CardTitle className="font-headline text-2xl">Meta Final: {getCareerName()}</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -69,20 +65,20 @@ export default function GradSimulatorPage() {
                 <HitoItem 
                     title="Ciclo Profesional" 
                     desc="Materias de especialidad" 
-                    completed={SYLLABUS.filter(s => s.semester >= 5 && record[s.code] === 'approved').length} 
-                    total={SYLLABUS.filter(s => s.semester >= 5).length}
+                    completed={syllabus.filter(s => s.semester >= 5 && record[s.code] === 'approved').length} 
+                    total={syllabus.filter(s => s.semester >= 5).length}
                 />
                 <HitoItem 
-                    title="Taller de Grado" 
+                    title="Proyecto de Grado" 
                     desc="Investigación y tesis" 
-                    completed={SYLLABUS.filter(s => s.code.startsWith('TES') && record[s.code] === 'approved').length} 
-                    total={3}
+                    completed={syllabus.filter(s => (s.code.includes('TES') || s.code.includes('TG')) && record[s.code] === 'approved').length} 
+                    total={syllabus.filter(s => s.semester >= 8 && (s.name.includes('Taller') || s.name.includes('Proyecto'))).length}
                 />
                 <HitoItem 
-                    title="Créditos Electivos" 
-                    desc="Formación complementaria" 
-                    completed={0} 
-                    total={10}
+                    title="Créditos Restantes" 
+                    desc="Para alcanzar el total" 
+                    completed={stats.approvedCredits} 
+                    total={stats.totalCredits}
                 />
             </CardContent>
         </Card>
@@ -110,7 +106,7 @@ export default function GradSimulatorPage() {
 }
 
 function HitoItem({ title, desc, completed, total }: any) {
-    const isDone = completed === total;
+    const isDone = total > 0 && completed >= total;
     return (
         <div className="flex items-start gap-3">
             <div className={`mt-1 h-2 w-2 rounded-full ${isDone ? 'bg-emerald-500' : 'bg-slate-300'}`} />

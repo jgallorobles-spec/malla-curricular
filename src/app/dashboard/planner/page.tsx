@@ -1,9 +1,7 @@
-
 "use client"
 
 import { useState } from 'react';
 import { useAcademicStore } from '@/hooks/use-academic-store';
-import { SYLLABUS } from '@/data/curriculum';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
@@ -12,8 +10,9 @@ import { Info, AlertCircle, CalendarRange } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function PlannerPage() {
-  const { record } = useAcademicStore();
+  const { record, getSyllabus } = useAcademicStore();
   const [selected, setSelected] = useState<string[]>([]);
+  const syllabus = getSyllabus();
 
   const toggleSelection = (code: string) => {
     setSelected(prev => 
@@ -22,7 +21,8 @@ export default function PlannerPage() {
   };
 
   const getValidation = (code: string) => {
-    const subject = SYLLABUS.find(s => s.code === code)!;
+    const subject = syllabus.find(s => s.code === code);
+    if (!subject) return { isValid: true, missing: [] };
     const missing = subject.prerequisites.filter(pre => record[pre] !== 'approved');
     return {
       isValid: missing.length === 0,
@@ -30,8 +30,8 @@ export default function PlannerPage() {
     };
   };
 
-  const availableSubjects = SYLLABUS.filter(s => record[s.code] !== 'approved' && record[s.code] !== 'registered');
-  const selectedDetails = selected.map(code => SYLLABUS.find(s => s.code === code)!);
+  const availableSubjects = syllabus.filter(s => record[s.code] !== 'approved' && record[s.code] !== 'registered');
+  const selectedDetails = selected.map(code => syllabus.find(s => s.code === code)!).filter(Boolean);
   const totalCredits = selectedDetails.reduce((acc, s) => acc + s.credits, 0);
   const conflicts = selected.filter(code => !getValidation(code).isValid);
 

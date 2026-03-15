@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useAcademicStore } from '@/hooks/use-academic-store';
-import { SYLLABUS } from '@/data/curriculum';
 import { SubjectCard } from '@/components/dashboard/SubjectCard';
 import { Input } from '@/components/ui/input';
 import { 
@@ -17,12 +16,14 @@ import { Search, Filter, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function CurriculumPage() {
-  const { record, updateSubjectStatus } = useAcademicStore();
+  const { record, updateSubjectStatus, getSyllabus, getCareerName } = useAcademicStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [semesterFilter, setSemesterFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
 
-  const filteredSubjects = SYLLABUS.filter(subject => {
+  const syllabus = getSyllabus();
+
+  const filteredSubjects = syllabus.filter(subject => {
     const matchesSearch = 
       subject.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       subject.code.toLowerCase().includes(searchQuery.toLowerCase());
@@ -35,14 +36,14 @@ export default function CurriculumPage() {
     return matchesSearch && matchesSemester && matchesStatus;
   });
 
-  const semesters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const semesters = Array.from(new Set(syllabus.map(s => s.semester))).sort((a, b) => a - b);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="font-headline text-3xl font-bold tracking-tight">Malla Curricular</h1>
-          <p className="text-muted-foreground">Explora y gestiona el estado de tus materias.</p>
+          <p className="text-muted-foreground">Gestionando materias para: <span className="font-semibold text-primary">{getCareerName()}</span></p>
         </div>
       </div>
 

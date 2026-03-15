@@ -1,9 +1,7 @@
-
 "use client"
 
 import { useAcademicStore } from '@/hooks/use-academic-store';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { SYLLABUS } from '@/data/curriculum';
 import { 
   BarChart, 
   Bar, 
@@ -19,15 +17,18 @@ import {
 } from 'recharts';
 
 export default function StatsPage() {
-  const { record, getStats } = useAcademicStore();
+  const { record, getStats, getSyllabus } = useAcademicStore();
   const stats = getStats();
+  const syllabus = getSyllabus();
+
+  const semesters = Array.from(new Set(syllabus.map(s => s.semester))).sort((a, b) => a - b);
 
   // Progress by semester
-  const semesterData = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(sem => {
-    const subjects = SYLLABUS.filter(s => s.semester === sem);
+  const semesterData = semesters.map(sem => {
+    const subjects = syllabus.filter(s => s.semester === sem);
     const approved = subjects.filter(s => record[s.code] === 'approved');
     return {
-      name: `Sem ${sem}`,
+      name: `S${sem}`,
       total: subjects.length,
       approved: approved.length,
     };
@@ -107,8 +108,8 @@ export default function StatsPage() {
         <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <GoalItem label="Créditos para Graduación" current={stats.approvedCredits} target={stats.totalCredits} unit="créd." />
-                <GoalItem label="Carga de Grado (Sem 8-10)" current={SYLLABUS.filter(s => s.semester >= 8 && record[s.code] === 'approved').length} target={SYLLABUS.filter(s => s.semester >= 8).length} unit="mat." />
-                <GoalItem label="Ciclo Básico (Sem 1-4)" current={SYLLABUS.filter(s => s.semester <= 4 && record[s.code] === 'approved').length} target={SYLLABUS.filter(s => s.semester <= 4).length} unit="mat." />
+                <GoalItem label="Ciclo Avanzado (Sem 8-10)" current={syllabus.filter(s => s.semester >= 8 && record[s.code] === 'approved').length} target={syllabus.filter(s => s.semester >= 8).length} unit="mat." />
+                <GoalItem label="Ciclo Básico (Sem 1-4)" current={syllabus.filter(s => s.semester <= 4 && record[s.code] === 'approved').length} target={syllabus.filter(s => s.semester <= 4).length} unit="mat." />
             </div>
         </CardContent>
       </Card>
@@ -117,7 +118,7 @@ export default function StatsPage() {
 }
 
 function GoalItem({ label, current, target, unit }: { label: string, current: number, target: number, unit: string }) {
-    const percentage = Math.round((current / target) * 100);
+    const percentage = target > 0 ? Math.round((current / target) * 100) : 0;
     return (
         <div className="space-y-2">
             <div className="flex justify-between text-sm">

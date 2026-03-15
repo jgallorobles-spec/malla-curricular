@@ -1,9 +1,8 @@
-
 "use client"
 
 import { useState, useEffect } from 'react';
-import { Student, AcademicRecord, SubjectStatus } from '@/lib/types';
-import { SYLLABUS } from '@/data/curriculum';
+import { Student, AcademicRecord, SubjectStatus, Subject } from '@/lib/types';
+import { getSyllabusForCareer, CAREERS } from '@/data/curriculum';
 
 const STORAGE_KEYS = {
   STUDENT: 'syllabusflow_student',
@@ -25,8 +24,8 @@ export function useAcademicStore() {
     setIsLoaded(true);
   }, []);
 
-  const login = (name: string, registrationNumber: string) => {
-    const newStudent = { name, registrationNumber };
+  const login = (name: string, registrationNumber: string, careerId: string) => {
+    const newStudent = { name, registrationNumber, careerId };
     setStudent(newStudent);
     localStorage.setItem(STORAGE_KEYS.STUDENT, JSON.stringify(newStudent));
   };
@@ -44,15 +43,31 @@ export function useAcademicStore() {
     localStorage.setItem(STORAGE_KEYS.RECORD, JSON.stringify(newRecord));
   };
 
-  const getStats = () => {
-    const approved = SYLLABUS.filter(s => record[s.code] === 'approved');
-    const registered = SYLLABUS.filter(s => record[s.code] === 'registered');
-    const failed = SYLLABUS.filter(s => record[s.code] === 'failed');
-    const pending = SYLLABUS.filter(s => !record[s.code] || record[s.code] === 'none' || record[s.code] === 'failed');
+  const getSyllabus = (): Subject[] => {
+    if (!student) return [];
+    return getSyllabusForCareer(student.careerId);
+  };
 
-    const totalCredits = SYLLABUS.reduce((acc, s) => acc + s.credits, 0);
+  const getStats = () => {
+    const syllabus = getSyllabus();
+    if (syllabus.length === 0) return {
+      approvedCount: 0,
+      registeredCount: 0,
+      failedCount: 0,
+      pendingCount: 0,
+      totalCredits: 0,
+      approvedCredits: 0,
+      progress: 0,
+    };
+
+    const approved = syllabus.filter(s => record[s.code] === 'approved');
+    const registered = syllabus.filter(s => record[s.code] === 'registered');
+    const failed = syllabus.filter(s => record[s.code] === 'failed');
+    const pending = syllabus.filter(s => !record[s.code] || record[s.code] === 'none' || record[s.code] === 'failed');
+
+    const totalCredits = syllabus.reduce((acc, s) => acc + s.credits, 0);
     const approvedCredits = approved.reduce((acc, s) => acc + s.credits, 0);
-    const progress = (approved.length / SYLLABUS.length) * 100;
+    const progress = (approved.length / syllabus.length) * 100;
 
     return {
       approvedCount: approved.length,
@@ -65,6 +80,10 @@ export function useAcademicStore() {
     };
   };
 
+  const getCareerName = () => {
+    return CAREERS.find(c => c.id === student?.careerId)?.name || 'N/A';
+  };
+
   return {
     student,
     record,
@@ -73,5 +92,7 @@ export function useAcademicStore() {
     logout,
     updateSubjectStatus,
     getStats,
+    getSyllabus,
+    getCareerName,
   };
 }
