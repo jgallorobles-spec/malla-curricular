@@ -106,6 +106,49 @@ export const INDUSTRIAL_SYLLABUS: Subject[] = [
   { id: 'i4-3', code: 'IND206', name: 'Normas Legales', semester: 4, credits: 3, prerequisites: ['MAT207'] },
   { id: 'i4-4', code: 'IND120', name: 'Estadística Matemática', semester: 4, credits: 4, prerequisites: ['IND110'] },
   { id: 'i4-5', code: 'IND140', name: 'Mercadotecnia Industrial', semester: 4, credits: 4, prerequisites: ['IND130'] },
+
+  // SEMESTER 5
+  { id: 'i5-1', code: 'MEC265', name: 'Máquinas Térmicas', semester: 5, credits: 4, prerequisites: ['MEC244'] },
+  { id: 'i5-2', code: 'MEC242', name: 'Tecnología Mecánica', semester: 5, credits: 4, prerequisites: ['MEC200'] },
+  { id: 'i5-3', code: 'ELC277', name: 'Electrotecnia Industrial I', semester: 5, credits: 4, prerequisites: ['MEC203'] },
+  { id: 'i5-4', code: 'IND207', name: 'Metodología de la Investigación', semester: 5, credits: 4, prerequisites: ['IND206', 'IND120'] },
+  { id: 'i5-5', code: 'IND150', name: 'Investigación Operativa I', semester: 5, credits: 4, prerequisites: ['IND120'] },
+  { id: 'i5-6', code: 'IND201', name: 'Administración Industrial', semester: 5, credits: 4, prerequisites: ['IND140'] },
+
+  // SEMESTER 6
+  { id: 'i6-1', code: 'IND175', name: 'Operaciones Unitarias I', semester: 6, credits: 4, prerequisites: ['MEC265'] },
+  { id: 'i6-2', code: 'MEC255', name: 'Elementos de Máquinas', semester: 6, credits: 4, prerequisites: ['MEC242', 'ELC277'] },
+  { id: 'i6-3', code: 'IND300', name: 'Electiva I', semester: 6, credits: 3, prerequisites: ['ELC277', 'IND206'] },
+  { id: 'i6-4', code: 'IND208', name: 'Gestión de Talento', semester: 6, credits: 4, prerequisites: ['IND207'] },
+  { id: 'i6-5', code: 'IND155', name: 'Investigación Operativa II', semester: 6, credits: 4, prerequisites: ['IND150'] },
+  { id: 'i6-6', code: 'IND223', name: 'Ingeniería de Métodos', semester: 6, credits: 4, prerequisites: ['IND201', 'IND207'] },
+
+  // SEMESTER 7
+  { id: 'i7-1', code: 'IND176', name: 'Operaciones Unitarias II', semester: 7, credits: 4, prerequisites: ['IND175'] },
+  { id: 'i7-2', code: 'IND241', name: 'Control Automático', semester: 7, credits: 4, prerequisites: ['MEC255'] },
+  { id: 'i7-3', code: 'IND204', name: 'Higiene y Seguridad Industrial', semester: 7, credits: 4, prerequisites: ['IND300', 'MEC255'] },
+  { id: 'i7-4', code: 'IND270', name: 'Finanzas para la Ingeniería', semester: 7, credits: 4, prerequisites: ['IND208'] },
+  { id: 'i7-5', code: 'IND210', name: 'Planificación Control de Producción I', semester: 7, credits: 4, prerequisites: ['IND155'] },
+  { id: 'i7-6', code: 'IND236', name: 'Costos Industriales I', semester: 7, credits: 4, prerequisites: ['IND223'] },
+
+  // SEMESTER 8
+  { id: 'i8-1', code: 'IND225', name: 'Procesos Industriales', semester: 8, credits: 4, prerequisites: ['IND176'] },
+  { id: 'i8-2', code: 'IND285', name: 'Medio Ambiente en la Industria', semester: 8, credits: 4, prerequisites: ['IND241'] },
+  { id: 'i8-3', code: 'IND286', name: 'Mantenimiento e Instalaciones Industriales', semester: 8, credits: 4, prerequisites: ['IND204'] },
+  { id: 'i8-4', code: 'IND216', name: 'Preparación y Evaluación de Proyecto', semester: 8, credits: 4, prerequisites: ['IND270'] },
+  { id: 'i8-5', code: 'IND211', name: 'Planificación Control de Producción II', semester: 8, credits: 4, prerequisites: ['IND210'] },
+  { id: 'i8-6', code: 'IND237', name: 'Costos Industriales II', semester: 8, credits: 4, prerequisites: ['IND236'] },
+
+  // SEMESTER 9
+  { id: 'i9-1', code: 'IND245', name: 'Control de Calidad', semester: 9, credits: 4, prerequisites: ['IND225'] },
+  { id: 'i9-2', code: 'IND250', name: 'Prácticas Industriales', semester: 9, credits: 5, prerequisites: ['IND225', 'IND285', 'IND286', 'IND216', 'IND211', 'IND237'] },
+  { id: 'i9-3', code: 'IND242', name: 'Tecnologías Avanzadas', semester: 9, credits: 4, prerequisites: ['IND286'] },
+  { id: 'i9-4', code: 'IND226', name: 'Emprendedurismo Innovación', semester: 9, credits: 4, prerequisites: ['IND216'] },
+  { id: 'i9-5', code: 'IND212', name: 'Logística', semester: 9, credits: 4, prerequisites: ['IND211'] },
+  { id: 'i9-6', code: 'IND238', name: 'Planeación Estratégica', semester: 9, credits: 4, prerequisites: ['IND237', 'IND211'] },
+
+  // SEMESTER 10
+  { id: 'i10-1', code: 'GRL001', name: 'Modalidad de Graduación', semester: 10, credits: 10, prerequisites: ['IND245', 'IND250', 'IND242', 'IND226', 'IND212', 'IND238'] },
 ];
 
 export const CAREERS: Career[] = [
