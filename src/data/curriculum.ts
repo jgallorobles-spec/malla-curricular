@@ -35,7 +35,7 @@ export const SYSTEMS_SYLLABUS: Subject[] = [
   { id: 's5-3', code: 'ECO300', name: 'Economía para la gestión', semester: 5, credits: 4, prerequisites: ['ADM200'] },
   { id: 's5-4', code: 'ADM330', name: 'Organización y Métodos', semester: 5, credits: 4, prerequisites: ['ADM200'] },
   { id: 's5-5', code: 'INF310', name: 'Estructuras de Datos II', semester: 5, credits: 5, prerequisites: ['INF220'] },
-  { id: 's5-6', code: 'ELC001', name: 'Adm. de Recursos Humanos', semester: 5, credits: 3, prerequisites: [] },
+  { id: 's5-6', code: 'ELC001', name: 'Administración de Recursos Humanos', semester: 5, credits: 3, prerequisites: [] },
   { id: 's5-7', code: 'ELC002', name: 'Costos y presupuestos', semester: 5, credits: 3, prerequisites: [] },
 
   // SEMESTER 6
@@ -48,11 +48,11 @@ export const SYSTEMS_SYLLABUS: Subject[] = [
   { id: 's6-7', code: 'ELC004', name: 'Reingeniería', semester: 6, credits: 3, prerequisites: [] },
 
   // SEMESTER 7
-  { id: 's7-1', code: 'GRT001', name: 'Modalidad de Titulación Técnico Superior', semester: 7, credits: 4, prerequisites: [] },
+  { id: 's7-1', code: 'GRT001', name: 'Modalidad de titulación a nivel de técnico superior', semester: 7, credits: 4, prerequisites: [] },
   { id: 's7-2', code: 'INF433', name: 'Redes I', semester: 7, credits: 4, prerequisites: ['INF323'] },
   { id: 's7-3', code: 'INF413', name: 'Sistemas Operativos II', semester: 7, credits: 4, prerequisites: ['INF323'] },
   { id: 's7-4', code: 'MAT419', name: 'Investigación Operativa II', semester: 7, credits: 4, prerequisites: ['MAT329'] },
-  { id: 's7-5', code: 'INF432', name: 'Soporte Toma de Decisiones', semester: 7, credits: 4, prerequisites: ['INF322', 'INF342'] },
+  { id: 's7-5', code: 'INF432', name: 'Sistemas para el soporte a la toma de decisiones', semester: 7, credits: 4, prerequisites: ['INF322', 'INF342'] },
   { id: 's7-6', code: 'INF412', name: 'Sistemas de Información II', semester: 7, credits: 4, prerequisites: ['INF342', 'INF322'] },
   { id: 's7-7', code: 'ELC005', name: 'Ingeniería de calidad', semester: 7, credits: 3, prerequisites: [] },
   { id: 's7-8', code: 'ELC006', name: 'Benchmarking', semester: 7, credits: 3, prerequisites: [] },
@@ -73,17 +73,39 @@ export const SYSTEMS_SYLLABUS: Subject[] = [
   { id: 's9-4', code: 'INF552', name: 'Arquitectura del Software', semester: 9, credits: 4, prerequisites: [] },
 
   // SEMESTER 10
-  { id: 's10-1', code: 'GRL001', name: 'Modalidad de Titulación Licenciatura', semester: 10, credits: 10, prerequisites: ['INF511', 'INF512', 'INF513', 'INF552'] },
+  { id: 's10-1', code: 'GRL001', name: 'Modalidad de titulación Licenciatura', semester: 10, credits: 10, prerequisites: ['INF511', 'INF512', 'INF513', 'INF552'] },
 ];
 
 export const INDUSTRIAL_SYLLABUS: Subject[] = [
   // SEMESTER 1
-  { id: 'i1-1', code: 'MAT101', name: 'Cálculo I', semester: 1, credits: 5, prerequisites: [] },
-  { id: 'i1-2', code: 'FIS101', name: 'Física General I', semester: 1, credits: 5, prerequisites: [] },
-  { id: 'i1-3', code: 'QUI101', name: 'Química General', semester: 1, credits: 4, prerequisites: [] },
-  { id: 'i1-4', code: 'DIB101', name: 'Dibujo Técnico', semester: 1, credits: 3, prerequisites: [] },
-  { id: 'i1-5', code: 'ADM101', name: 'Introducción a la Administración', semester: 1, credits: 4, prerequisites: [] },
-  // ... resto de materias industriales ...
+  { id: 'i1-1', code: 'QMC100', name: 'Química General', semester: 1, credits: 5, prerequisites: [] },
+  { id: 'i1-2', code: 'FIS100', name: 'Física Básica I', semester: 1, credits: 5, prerequisites: [] },
+  { id: 'i1-3', code: 'MEC101', name: 'Dibujo Técnico I', semester: 1, credits: 4, prerequisites: [] },
+  { id: 'i1-4', code: 'MAT101', name: 'Cálculo I', semester: 1, credits: 5, prerequisites: [] },
+  { id: 'i1-5', code: 'MAT100', name: 'Álgebra I', semester: 1, credits: 4, prerequisites: [] },
+
+  // SEMESTER 2
+  { id: 'i2-1', code: 'QMC200', name: 'Química Orgánica', semester: 2, credits: 5, prerequisites: ['QMC100'] },
+  { id: 'i2-2', code: 'FIS102', name: 'Física Básica II', semester: 2, credits: 5, prerequisites: ['MAT101', 'FIS100'] },
+  { id: 'i2-3', code: 'MAT204', name: 'Informática I', semester: 2, credits: 4, prerequisites: ['MEC101'] },
+  { id: 'i2-4', code: 'MAT102', name: 'Cálculo II', semester: 2, credits: 5, prerequisites: ['MAT101'] },
+  { id: 'i2-5', code: 'MAT103', name: 'Álgebra II', semester: 2, credits: 4, prerequisites: ['MAT100'] },
+  { id: 'i2-6', code: 'ECO101', name: 'Economía General', semester: 2, credits: 4, prerequisites: ['MAT100'] },
+
+  // SEMESTER 3
+  { id: 'i3-1', code: 'QMC206', name: 'Fisicoquímica', semester: 3, credits: 4, prerequisites: ['QMC200', 'FIS102'] },
+  { id: 'i3-2', code: 'FIS200', name: 'Física Básica III', semester: 3, credits: 5, prerequisites: ['FIS102', 'MAT102'] },
+  { id: 'i3-3', code: 'MEC203', name: 'Ciencias de los Materiales', semester: 3, credits: 4, prerequisites: ['MAT204'] },
+  { id: 'i3-4', code: 'MAT207', name: 'Ecuaciones Diferenciales', semester: 3, credits: 4, prerequisites: ['MAT102'] },
+  { id: 'i3-5', code: 'IND110', name: 'Probabilidad y Estadística', semester: 3, credits: 4, prerequisites: ['MAT103'] },
+  { id: 'i3-6', code: 'IND130', name: 'Contabilidad Industrial', semester: 3, credits: 4, prerequisites: ['ECO101'] },
+
+  // SEMESTER 4
+  { id: 'i4-1', code: 'MEC244', name: 'Termodinámica Técnica', semester: 4, credits: 4, prerequisites: ['QMC206'] },
+  { id: 'i4-2', code: 'MEC200', name: 'Resistencia de los Materiales', semester: 4, credits: 4, prerequisites: ['FIS200', 'MEC203'] },
+  { id: 'i4-3', code: 'IND206', name: 'Normas Legales', semester: 4, credits: 3, prerequisites: ['MAT207'] },
+  { id: 'i4-4', code: 'IND120', name: 'Estadística Matemática', semester: 4, credits: 4, prerequisites: ['IND110'] },
+  { id: 'i4-5', code: 'IND140', name: 'Mercadotecnia Industrial', semester: 4, credits: 4, prerequisites: ['IND130'] },
 ];
 
 export const CAREERS: Career[] = [
