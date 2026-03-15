@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "landing-hero",
+      "description": "Professional engineering student studying",
+      "imageUrl": "https://picsum.photos/seed/eng1/1200/800",
+      "imageHint": "engineering student"
+    },
+    {
+      "id": "student-avatar",
+      "description": "Student profile placeholder",
+      "imageUrl": "https://picsum.photos/seed/student1/200/200",
+      "imageHint": "student portrait"
+    }
+  ]
+}
